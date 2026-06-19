@@ -1,0 +1,42 @@
+src/config/constants.ts
+  s_670530b7007013::t_4bd95f2c0a452b 48-50
+src/domain/types.ts
+  s_670530b7007013::t_6529822354c085 25,93-94
+src/cli/program.ts
+  s_670530b7007013::t_7bd992bc80c4be 384,388,412,422,469,505,519
+  s_670530b7007013::t_31f3603d31c446 308
+dash/src/lib/utils.ts
+  s_670530b7007013::t_db82f57610cf4e 37-38
+test/pi.test.ts
+  s_670530b7007013::t_0463ec6c0a294a 93-95
+  s_670530b7007013::t_606fe85674c83d 1-44,46-92,96-105,108-114
+  s_670530b7007013::t_98d6f4c634a90a 45,107
+  s_670530b7007013::t_d388560db7a597 106
+src/tracking/backfill.ts
+  s_670530b7007013::t_dcffb481eeba36 9,13,80,244-259,309,355-356
+src/integrations/pi/sessions.ts
+  s_670530b7007013::t_5f3ff1fd7e3aa9 1-162,168,170-189,191-193,197-331
+  s_670530b7007013::t_1e904767afb3b5 163-167,169,190,194-196
+SPEC.md
+  s_670530b7007013::t_8d68a991089173 16,35,43
+src/daemon/server.ts
+  s_670530b7007013::t_daf55a6e59635c 12,149-161
+README.md
+  s_670530b7007013::t_fbb1640a86c40d 4-5,31,40,60,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "ee487a2d6e5912f1820b5cc7aa9a50e62558b646",
+  "prompts": {},
+  "sessions": {
+    "s_670530b7007013": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "019ee07b-7b8c-7fde-94cc-6d89e438590a",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
