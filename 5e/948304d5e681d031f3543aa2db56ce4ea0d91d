@@ -1,0 +1,51 @@
+test/pi.test.ts
+  s_b971961f5c4332::t_621959700b8a39 5,27
+  s_b971961f5c4332::t_d2e7bc18192b12 1-4,6-26,28-37
+src/tracking/backfill.ts
+  s_b971961f5c4332::t_e05ea4d37d75fc 406
+  s_b971961f5c4332::t_503eb97cef0b53 9-10,14,81-82,246-261,357-358
+src/integrations/pi/sessions.ts
+  s_b971961f5c4332::t_282539baeb7de1 1-24,30-45,50-52,55-132
+  s_b971961f5c4332::t_d2e7bc18192b12 46-49
+  s_b971961f5c4332::t_621959700b8a39 25-29,53-54
+src/integrations/amp/sessions.ts
+  s_b971961f5c4332::t_282539baeb7de1 1-162
+src/daemon/server.ts
+  s_b971961f5c4332::t_503eb97cef0b53 12-13,159-160,163,168-169,172-176,178-179,182,187-188,191-194
+  s_b971961f5c4332::t_e05ea4d37d75fc 150-158,161-162,164-167,170-171,177,180-181,183-186,189-190
+  s_2faaaa7b1566d5::t_97556fb88a16d3 195
+dash/src/lib/utils.ts
+  s_b971961f5c4332::t_282539baeb7de1 37-39
+src/config/constants.ts
+  s_b971961f5c4332::t_282539baeb7de1 48-51
+src/domain/types.ts
+  s_b971961f5c4332::t_282539baeb7de1 25,93-96
+src/cli/program.ts
+  s_b971961f5c4332::t_372738bf48a728 384,388,412,422,469,505,519
+test/amp.test.ts
+  s_b971961f5c4332::t_d2e7bc18192b12 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "5e948304d5e681d031f3543aa2db56ce4ea0d91d",
+  "prompts": {},
+  "sessions": {
+    "s_2faaaa7b1566d5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f4d44-1565-78c3-b0ab-80002dedf5b7",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    },
+    "s_b971961f5c4332": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f52cb-a5a2-71a3-af15-3dc5d212d2d6",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
