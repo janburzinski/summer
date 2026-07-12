@@ -90,7 +90,7 @@ export type SummerState = {
   codexUsage?: { at: string; fiveHourPct?: number; sevenDayPct?: number; planType?: string | null };
   /** opencode assistant-message ids already tracked (id → createdMs), pruned to the recent window. */
   opencodeSeen?: Record<string, number>;
-  /** Pi assistant-message ids already tracked (sessionId:messageId → createdMs). */
+  /** Pi assistant-message ids already tracked (provider:sessionId:messageId → createdMs). */
   piSeen?: Record<string, number>;
   /** The Autumn org the user confirmed to set Summer up in — gates the `start`/`setup` org prompt. */
   setup?: { orgId: string; confirmedAt: string };

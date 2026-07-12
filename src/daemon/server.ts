@@ -146,9 +146,11 @@ export async function serveForeground(port = 4318, options: { debug?: boolean } 
   setTimeout(pollOpencode, 7_000);
   setInterval(pollOpencode, opencodeIntervalMs);
 
-  // Guard the interval so a slow initial Pi scan cannot overlap its next tick.
+  const configuredPiIntervalMs = Number(process.env.SUMMER_PI_INTERVAL_MS ?? 30_000);
+  const piIntervalMs = Number.isFinite(configuredPiIntervalMs)
+    ? Math.max(15_000, configuredPiIntervalMs)
+    : 30_000;
   let piPolling = false;
-  const piIntervalMs = Math.max(15_000, Number(process.env.SUMMER_PI_INTERVAL_MS ?? 30_000));
   const pollPi = async () => {
     if (piPolling) return;
     piPolling = true;

@@ -48,7 +48,7 @@ test("parsePiSession extracts assistant usage and prefers message timestamp", ()
   const records = parsePiSession(fixture);
   expect(records).toHaveLength(1);
   expect(records[0]).toMatchObject({
-    id: "S-1:a",
+    id: "openai:S-1:a",
     sessionId: "S-1",
     provider: "openai",
     model: "gpt-5.4",
@@ -67,9 +67,67 @@ test("normalizePiProvider only aliases known broker ids", () => {
   expect(normalizePiProvider("openai-codex")).toBe("openai");
   expect(normalizePiProvider("anthropic")).toBe("anthropic");
   expect(normalizePiProvider("google-gemini-cli")).toBe("google");
+});
+
+test("normalizePiModel strips hosted model prefixes", () => {
   expect(
     normalizePiModel("fireworks", "accounts/fireworks/routers/kimi-k2p5-turbo"),
   ).toBe("kimi-k2p5-turbo");
+});
+
+test("parsePiSession rejects malformed token values", () => {
+  const malformed = [
+    line({ type: "session", id: "S-2" }),
+    line({
+      type: "message",
+      id: "negative",
+      message: {
+        role: "assistant",
+        provider: "anthropic",
+        model: "claude-sonnet-4-6",
+        timestamp: Date.now(),
+        usage: { input: -1, output: 1 },
+      },
+    }),
+    line({
+      type: "message",
+      id: "not-finite",
+      message: {
+        role: "assistant",
+        provider: "anthropic",
+        model: "claude-sonnet-4-6",
+        timestamp: Date.now(),
+        usage: { input: "invalid", output: 1 },
+      },
+    }),
+  ].join("\n");
+  expect(parsePiSession(malformed)).toEqual([]);
+});
+
+test("parsePiSession qualifies record ids by provider", () => {
+  const messages = ["anthropic", "openai-codex"].map((provider) =>
+    line({
+      type: "message",
+      id: "same-message",
+      message: {
+        role: "assistant",
+        provider,
+        model: "shared-model",
+        timestamp: Date.now(),
+        usage: { input: 1 },
+      },
+    }),
+  );
+  expect(
+    parsePiSession(
+      [line({ type: "session", id: "same-session" }), ...messages].join(
+        "\n",
+      ),
+    ).map((record) => record.id),
+  ).toEqual([
+    "anthropic:same-session:same-message",
+    "openai:same-session:same-message",
+  ]);
 });
 
 test("collectPiRecords honors PI_CODING_AGENT_SESSION_DIR", async () => {
@@ -153,7 +211,7 @@ test("collectPiRecords filters old messages inside recently-touched sessions", a
   try {
     expect(
       (await collectPiRecords(Date.now() - 60_000)).map((r) => r.id),
-    ).toEqual(["S-1:recent"]);
+    ).toEqual(["openai:S-1:recent"]);
   } finally {
     delete process.env.PI_CODING_AGENT_SESSION_DIR;
   }

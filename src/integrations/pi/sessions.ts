@@ -99,20 +99,24 @@ export function parsePiSession(text: string): PiUsageRecord[] {
         ? messageTimestamp
         : Date.parse(String(row.timestamp ?? ""));
     if (!Number.isFinite(createdMs)) continue;
+    const provider = normalizePiProvider(message.provider);
     const usage = message.usage ?? {};
+    const tokens = {
+      input: Number(usage.input ?? 0),
+      output: Number(usage.output ?? 0),
+      cacheRead: Number(usage.cacheRead ?? 0),
+      cacheWrite: Number(usage.cacheWrite ?? 0),
+    };
+    if (Object.values(tokens).some((n) => !Number.isFinite(n) || n < 0))
+      continue;
     const record: PiUsageRecord = {
-      id: `${sessionId}:${row.id}`,
+      id: `${provider}:${sessionId}:${row.id}`,
       sessionId,
-      provider: normalizePiProvider(message.provider),
+      provider,
       model: normalizePiModel(message.provider, message.model),
       createdMs,
       billingMode: piBillingMode(message.provider),
-      tokens: {
-        input: Number(usage.input ?? 0),
-        output: Number(usage.output ?? 0),
-        cacheRead: Number(usage.cacheRead ?? 0),
-        cacheWrite: Number(usage.cacheWrite ?? 0),
-      },
+      tokens,
     };
     if (Object.values(record.tokens).some((n) => n > 0)) out.push(record);
   }
@@ -178,29 +182,32 @@ export async function collectPiRecords(sinceMs = 0) {
   return out;
 }
 
-const emptyTotals = (at: string): SummerTotals => ({
-  since: at,
-  prepaidUsd: 0,
-  usageUsd: 0,
-  usageRealUsd: 0,
-  usageSubUsd: 0,
-  inputTokens: 0,
-  outputTokens: 0,
-});
-const unpriceable = (e: unknown) => {
-  const error = e as {
+function emptyTotals(at: string): SummerTotals {
+  return {
+    since: at,
+    prepaidUsd: 0,
+    usageUsd: 0,
+    usageRealUsd: 0,
+    usageSubUsd: 0,
+    inputTokens: 0,
+    outputTokens: 0,
+  };
+}
+
+function isUnpriceableModel(error: unknown) {
+  const err = error as {
     statusCode?: number;
     status?: number;
     body?: string;
     message?: string;
   };
   return (
-    (error?.statusCode === 400 || error?.status === 400) &&
+    (err.statusCode === 400 || err.status === 400) &&
     /not found in models\.dev/i.test(
-      `${error?.body ?? ""} ${error?.message ?? ""}`,
+      `${err.body ?? ""} ${err.message ?? ""}`,
     )
   );
-};
+}
 
 export async function processPiSessions(
   client: AutumnClient,
@@ -212,12 +219,14 @@ export async function processPiSessions(
   if (!records.length) return;
   const state = await readState();
   const seen = { ...(state.piSeen ?? {}) };
-  let usageUsd = 0,
-    usageRealUsd = 0,
-    usageSubUsd = 0,
-    inputTokens = 0,
-    outputTokens = 0,
-    changed = false;
+  const pollDelta = {
+    usageUsd: 0,
+    usageRealUsd: 0,
+    usageSubUsd: 0,
+    inputTokens: 0,
+    outputTokens: 0,
+  };
+  let changed = false;
 
   for (const r of records) {
     if (seen[r.id]) continue;
@@ -244,17 +253,18 @@ export async function processPiSessions(
         idempotencyKey: `pi:${customerId}:${r.id}:usage`,
       });
       const value = Number((res as { value?: number } | null)?.value) || 0;
-      usageUsd += value;
+      pollDelta.usageUsd += value;
 
-      if (r.billingMode === "api") usageRealUsd += value;
-      else usageSubUsd += value;
+      if (r.billingMode === "api") pollDelta.usageRealUsd += value;
+      else pollDelta.usageSubUsd += value;
 
-      inputTokens += r.tokens.input + r.tokens.cacheRead + r.tokens.cacheWrite;
-      outputTokens += r.tokens.output;
+      pollDelta.inputTokens +=
+        r.tokens.input + r.tokens.cacheRead + r.tokens.cacheWrite;
+      pollDelta.outputTokens += r.tokens.output;
       seen[r.id] = r.createdMs;
       changed = true;
     } catch (error) {
-      if (unpriceable(error)) {
+      if (isUnpriceableModel(error)) {
         seen[r.id] = r.createdMs;
         changed = true;
       } else
@@ -274,17 +284,16 @@ export async function processPiSessions(
 
   const fresh = await readState();
   const totals = fresh.totals ?? emptyTotals(new Date().toISOString());
-
   await writeState({
     ...fresh,
     piSeen: pruned,
     totals: {
       ...totals,
-      usageUsd: totals.usageUsd + usageUsd,
-      usageRealUsd: totals.usageRealUsd + usageRealUsd,
-      usageSubUsd: totals.usageSubUsd + usageSubUsd,
-      inputTokens: totals.inputTokens + inputTokens,
-      outputTokens: totals.outputTokens + outputTokens,
+      usageUsd: totals.usageUsd + pollDelta.usageUsd,
+      usageRealUsd: totals.usageRealUsd + pollDelta.usageRealUsd,
+      usageSubUsd: totals.usageSubUsd + pollDelta.usageSubUsd,
+      inputTokens: totals.inputTokens + pollDelta.inputTokens,
+      outputTokens: totals.outputTokens + pollDelta.outputTokens,
     },
   });
 }

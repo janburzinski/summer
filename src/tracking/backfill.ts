@@ -113,8 +113,17 @@ const backfillEventKey = (p: Record<string, unknown>): string | undefined => {
 
 /** Live-coverage key — a (harness, model, bucket) the live daemon already recorded. Per-model so a
  * day where the daemon saw one model doesn't suppress backfill of a different model that day. */
-const liveBucketKeyFromEvent = (harness: string, model: string, timestampMs: number, g: Granularity) =>
-  `${harness}:${model}:${floorBucket(new Date(timestampMs), g)}`;
+export const liveBucketKeyFromEvent = (
+  harness: string,
+  model: string,
+  provider: string | undefined,
+  timestampMs: number,
+  g: Granularity,
+) => {
+  const qualifiedModel =
+    provider && !model.startsWith(`${provider}/`) ? `${provider}/${model}` : model;
+  return `${harness}:${qualifiedModel}:${floorBucket(new Date(timestampMs), g)}`;
+};
 const liveBucketKey = (b: BackfillBucket) =>
   `${b.harness}:${modelIdOf(b)}:${b.bucketMs}`;
 
@@ -147,7 +156,17 @@ async function scanExistingEvents(
           const key = backfillEventKey(props);
           if (key) backfillKeys.add(key);
         } else if (typeof e.timestamp === "number" && typeof props.harness === "string" && typeof props.model === "string") {
-          liveBucketKeys.add(liveBucketKeyFromEvent(props.harness, props.model, e.timestamp, granularity));
+          liveBucketKeys.add(
+            liveBucketKeyFromEvent(
+              props.harness,
+              props.model,
+              props.harness === "pi" && typeof props.provider === "string"
+                ? props.provider
+                : undefined,
+              e.timestamp,
+              granularity,
+            ),
+          );
         }
       }
       if (list.length < PAGE) {
@@ -248,9 +267,16 @@ async function gatherOpencode(opts: { since?: Date; until?: Date }): Promise<Usa
 
 async function gatherPi(opts: { since?: Date; until?: Date }): Promise<UsageRecord[]> {
   return (await gatherPiRecords(opts)).map((r) => ({
-    at: new Date(r.createdMs), harness: "pi", model: r.model, provider: r.provider,
-    billingMode: r.billingMode, inputTokens: r.tokens.input, outputTokens: r.tokens.output,
-    cacheReadTokens: r.tokens.cacheRead, cacheWriteTokens: r.tokens.cacheWrite, reasoningTokens: 0
+    at: new Date(r.createdMs),
+    harness: "pi",
+    model: r.model,
+    provider: r.provider,
+    billingMode: r.billingMode,
+    inputTokens: r.tokens.input,
+    outputTokens: r.tokens.output,
+    cacheReadTokens: r.tokens.cacheRead,
+    cacheWriteTokens: r.tokens.cacheWrite,
+    reasoningTokens: 0
   }));
 }
 
