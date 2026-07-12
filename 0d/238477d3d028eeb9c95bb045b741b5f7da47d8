@@ -1,0 +1,27 @@
+src/tracking/backfill.ts
+  s_5a27542075a786::t_f6b0e473f8c244 13
+src/domain/types.ts
+  s_5a27542075a786::t_f6b0e473f8c244 25
+src/daemon/server.ts
+  s_5a27542075a786::t_f6b0e473f8c244 149,156-157
+src/config/constants.ts
+  s_5a27542075a786::t_f6b0e473f8c244 49
+src/cli/program.ts
+  s_5a27542075a786::t_f6b0e473f8c244 384,388,412,422,505,519
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "0d238477d3d028eeb9c95bb045b741b5f7da47d8",
+  "prompts": {},
+  "sessions": {
+    "s_5a27542075a786": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f5600-4286-78d1-bac6-c7075aafbf76",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
