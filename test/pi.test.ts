@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   collectPiRecords,
@@ -81,6 +81,42 @@ test("collectPiRecords honors PI_CODING_AGENT_SESSION_DIR", async () => {
     expect(await collectPiRecords(0)).toHaveLength(1);
   } finally {
     delete process.env.PI_CODING_AGENT_SESSION_DIR;
+  }
+});
+
+test("collectPiRecords reads a relative sessionDir from Pi settings", async () => {
+  const configDir = await mkdtemp(join(tmpdir(), "summer-pi-config-"));
+  const sessionDir = join(configDir, "custom-sessions");
+  await mkdir(join(sessionDir, "project"), { recursive: true });
+  await writeFile(join(sessionDir, "project", "session.jsonl"), fixture);
+  await writeFile(
+    join(configDir, "settings.json"),
+    JSON.stringify({ sessionDir: "custom-sessions" }),
+  );
+  process.env.PI_CODING_AGENT_DIR = configDir;
+  try {
+    expect(await collectPiRecords(0)).toHaveLength(1);
+  } finally {
+    delete process.env.PI_CODING_AGENT_DIR;
+    await rm(configDir, { recursive: true, force: true });
+  }
+});
+
+test("collectPiRecords expands ~ in Pi's configured sessionDir", async () => {
+  const configDir = await mkdtemp(join(tmpdir(), "summer-pi-config-"));
+  const sessionDir = await mkdtemp(join(homedir(), ".summer-pi-sessions-"));
+  await writeFile(join(sessionDir, "session.jsonl"), fixture);
+  await writeFile(
+    join(configDir, "settings.json"),
+    JSON.stringify({ sessionDir: `~/${sessionDir.slice(homedir().length + 1)}` }),
+  );
+  process.env.PI_CODING_AGENT_DIR = configDir;
+  try {
+    expect(await collectPiRecords(0)).toHaveLength(1);
+  } finally {
+    delete process.env.PI_CODING_AGENT_DIR;
+    await rm(configDir, { recursive: true, force: true });
+    await rm(sessionDir, { recursive: true, force: true });
   }
 });
 

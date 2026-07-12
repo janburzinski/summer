@@ -1,6 +1,6 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { isAbsolute, join, resolve } from "node:path";
 import type { AutumnClient } from "../../clients/autumn.ts";
 import { USAGE_FEATURE } from "../../config/constants.ts";
 import { readState, writeState } from "../../config/storage.ts";
@@ -119,16 +119,31 @@ export function parsePiSession(text: string): PiUsageRecord[] {
   return out;
 }
 
-function piSessionRoots(): string[] {
+function resolveSessionDir(path: string, configDir: string): string {
+  if (path === "~") return homedir();
+  if (path.startsWith("~/")) return join(homedir(), path.slice(2));
+  return isAbsolute(path) ? path : resolve(configDir, path);
+}
+
+async function piSessionRoots(): Promise<string[]> {
   const explicit = process.env.PI_CODING_AGENT_SESSION_DIR;
   if (explicit)
     return explicit
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
-  const config =
+  const configDir =
     process.env.PI_CODING_AGENT_DIR ?? join(homedir(), ".pi", "agent");
-  return [join(config, "sessions")];
+  try {
+    const settings = JSON.parse(
+      await readFile(join(configDir, "settings.json"), "utf8"),
+    ) as { sessionDir?: unknown };
+    if (typeof settings.sessionDir === "string" && settings.sessionDir.trim())
+      return [resolveSessionDir(settings.sessionDir.trim(), configDir)];
+  } catch {
+    /* missing or invalid settings use Pi's default session directory */
+  }
+  return [join(configDir, "sessions")];
 }
 
 async function walkJsonl(dir: string, sinceMs: number, out: PiUsageRecord[]) {
@@ -158,7 +173,8 @@ async function walkJsonl(dir: string, sinceMs: number, out: PiUsageRecord[]) {
 
 export async function collectPiRecords(sinceMs = 0) {
   const out: PiUsageRecord[] = [];
-  for (const root of piSessionRoots()) await walkJsonl(root, sinceMs, out);
+  for (const root of await piSessionRoots())
+    await walkJsonl(root, sinceMs, out);
   return out;
 }
 
