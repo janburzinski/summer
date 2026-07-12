@@ -1,0 +1,38 @@
+src/daemon/server.ts
+  s_35eb25869fb801::t_6885e64ee3810e 149-152
+test/backfill.test.ts
+  s_35eb25869fb801::t_eb54e6ad5c8dd4 24-32
+  s_35eb25869fb801::t_b70fa9e0c2fa8e 4-7,14-23
+  s_35eb25869fb801::t_e91f7148ddbc85 33-34
+src/tracking/backfill.ts
+  s_35eb25869fb801::t_ee79b81268f8b4 163-165
+  s_35eb25869fb801::t_a1d8da054b0ca8 116-121,159-162,166-169
+  s_35eb25869fb801::t_eb54e6ad5c8dd4 122-126
+  s_35eb25869fb801::t_0b126c23bdfafc 270-279
+src/domain/types.ts
+  s_35eb25869fb801::t_a0df42b994d0c3 93
+test/pi.test.ts
+  s_35eb25869fb801::t_b70fa9e0c2fa8e 51,70-72,78-104,214
+  s_35eb25869fb801::t_6fe992f7a6529d 105,107-132
+  s_35eb25869fb801::t_2ac53c1cb3daef 106
+src/integrations/pi/sessions.ts
+  s_35eb25869fb801::t_b611bb66fd52f2 113
+  s_35eb25869fb801::t_0b126c23bdfafc 185-198,205,207,210,222-229,256,258-259,261-263,267,292-296
+  s_35eb25869fb801::t_c2f394d6afc78e 102,104-111,115,119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "a569d90ef7e96670fad516c69d333774604669cf",
+  "prompts": {},
+  "sessions": {
+    "s_35eb25869fb801": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f5644-12f2-7192-872c-fdf93f2aa185",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
