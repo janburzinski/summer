@@ -1,0 +1,50 @@
+test/pi.test.ts
+  s_5a27542075a786::t_bb545bb48ae1ff 38-51
+src/integrations/pi/sessions.ts
+  s_5a27542075a786::t_bb545bb48ae1ff 79
+  s_b971961f5c4332::t_ee5491daf8e5d1 135
+  s_e45d74d7fc32fd::t_ef5b7773f5d16f 116
+  s_5a27542075a786::t_d90b93bd892ea2 92-96
+src/integrations/amp/sessions.ts
+  s_5a27542075a786::t_bb545bb48ae1ff 41,43,111
+  s_5a27542075a786::t_d90b93bd892ea2 119-123
+  s_e45d74d7fc32fd::t_ef5b7773f5d16f 146
+test/amp.test.ts
+  s_5a27542075a786::t_bb545bb48ae1ff 5,37-53
+test/backfill.test.ts
+  s_5a27542075a786::t_bb545bb48ae1ff 4-9
+src/tracking/backfill.ts
+  s_5a27542075a786::t_bb545bb48ae1ff 88-92,411
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "940ac77987cb7c83a804484da9b3825cf9df09d0",
+  "prompts": {},
+  "sessions": {
+    "s_5a27542075a786": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f5600-4286-78d1-bac6-c7075aafbf76",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    },
+    "s_b971961f5c4332": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f52cb-a5a2-71a3-af15-3dc5d212d2d6",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    },
+    "s_e45d74d7fc32fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f52e0-c656-7c52-bb82-849cdd884701",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
