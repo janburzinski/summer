@@ -1,0 +1,19 @@
+src/dash/server.ts
+  s_fc736aee839b1d::t_26ca5440dfa23b 97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "7c70a707ba21afb50226f11b5bc30e194af9af36",
+  "prompts": {},
+  "sessions": {
+    "s_fc736aee839b1d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f56e1-3f89-7873-a2ea-95e278e99c40",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
