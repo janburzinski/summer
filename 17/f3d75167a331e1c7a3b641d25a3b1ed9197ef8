@@ -1,0 +1,19 @@
+src/integrations/pi/sessions.ts
+  s_cf009a0c0952e6::t_677fc16b694395 7-11,18-29,41-46,51-52,58-60,67-69,78-86,88-95,97-100,104-106,108-115,124-130,136-140,147-154,165-173,175-186,189-192,199-205,208,210-229,232-235,241-249,253,255-258,261-273,277-283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "17f3d75167a331e1c7a3b641d25a3b1ed9197ef8",
+  "prompts": {},
+  "sessions": {
+    "s_cf009a0c0952e6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f5633-ca2f-76d3-9ea5-d992d663081e",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
