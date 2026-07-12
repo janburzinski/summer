@@ -1,0 +1,72 @@
+test/droid.test.ts
+  s_f9dd1ee4d153cf::t_2207fc86367904 5
+  s_cf009a0c0952e6::t_f9e2acd9fc392d 1-4,6-51,54-70,78
+  s_cf009a0c0952e6::t_350151f180fb3d 52-53,71-77
+  s_f9dd1ee4d153cf::t_b584b1a6dc48a2 79-116
+src/config/constants.ts
+  s_cf009a0c0952e6::t_d0f1f2c973c877 48-50
+src/tracking/backfill.ts
+  s_f9dd1ee4d153cf::t_0388385f46062c 13
+  s_f9dd1ee4d153cf::t_2ad4aed006ab67 244-264
+  s_f9dd1ee4d153cf::t_0e730a30753e10 360-362
+  s_f9dd1ee4d153cf::t_8ae88c43d34aaf 314
+  s_f9dd1ee4d153cf::t_262b59a5a22ffe 8
+  s_f9dd1ee4d153cf::t_15320848870526 80
+src/cli/program.ts
+  s_f9dd1ee4d153cf::t_f6455df6ee2339 385
+  s_f9dd1ee4d153cf::t_2d0c929f47bf05 423
+  s_f9dd1ee4d153cf::t_9f6e3e22a8c51f 440-473
+  s_cf009a0c0952e6::t_f53cd62be094e3 505,555
+  s_f9dd1ee4d153cf::t_7da37737665388 23
+  s_f9dd1ee4d153cf::t_3f650aaca62236 389
+  s_f9dd1ee4d153cf::t_042c83413dbb24 439
+  s_f9dd1ee4d153cf::t_f3681f53f81451 413
+dash/src/lib/utils.ts
+  s_cf009a0c0952e6::t_f53cd62be094e3 37
+src/integrations/droid/sessions.ts
+  s_cf009a0c0952e6::t_d0f1f2c973c877 1-63,66-72,76-127,132-161,191-200,218,220,222-229,237,239-247,260-285,287,289-295,298-302,304-319,321
+  s_f9dd1ee4d153cf::t_bbc947bfeff1ed 320
+  s_f9dd1ee4d153cf::t_21db2835035082 162-190
+  s_cf009a0c0952e6::t_350151f180fb3d 64-65,73-75
+  s_db0c4a8d35e15f::t_5f0732ca635077 128-131,230-236,238
+  s_f9dd1ee4d153cf::t_0745813109ad0f 286
+  s_f9dd1ee4d153cf::t_860a9275623215 201-217,219,221,248-259
+  s_f9dd1ee4d153cf::t_a5088865f0df90 288,296-297,303
+src/daemon/server.ts
+  s_cf009a0c0952e6::t_f53cd62be094e3 12,149-161
+  s_cf009a0c0952e6::t_9457c27d0bf6f7 162
+src/domain/types.ts
+  s_cf009a0c0952e6::t_d0f1f2c973c877 25,93-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "763b6fc4ad9aeb728292f30a7d83c2176ca81a26",
+  "prompts": {},
+  "sessions": {
+    "s_cf009a0c0952e6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f5633-ca2f-76d3-9ea5-d992d663081e",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    },
+    "s_db0c4a8d35e15f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f5645-16ff-7812-b082-8faef7a98d2b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    },
+    "s_f9dd1ee4d153cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "699c0d3d-cfa8-45a1-986b-97a3c20c8fe3",
+        "model": "claude-fable-5"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
