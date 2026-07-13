@@ -1,0 +1,29 @@
+src/cli/program.ts
+  s_6132b5b7314636::t_1cac00e7f4ee81 405,409
+  s_6132b5b7314636::t_91017f346ae43d 406-408
+  s_6132b5b7314636::t_4746ac916f5b8a 385,389,418,428,546
+src/tracking/backfill.ts
+  s_6132b5b7314636::t_4746ac916f5b8a 13,33,82,306
+test/droid.test.ts
+  s_6132b5b7314636::t_4746ac916f5b8a 5,53
+src/integrations/droid/sessions.ts
+  s_6132b5b7314636::t_b6deebe0200e7a 21-23,28,134,152-156,210-217,219,226,238-242,258-259
+  s_6132b5b7314636::t_4181884011c5ee 24-27,100,124
+  s_6132b5b7314636::t_4746ac916f5b8a 9,69-71,262-266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "d3375cea6c6a55dc1ef272c72d3f53b35026f849",
+  "prompts": {},
+  "sessions": {
+    "s_6132b5b7314636": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f57ae-2b71-76b2-8fce-d9d8ccd6410d",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
