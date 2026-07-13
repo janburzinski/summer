@@ -1,0 +1,47 @@
+test/backfill.test.ts
+  s_6132b5b7314636::t_42f0aae7d45459 4-9
+src/config/constants.ts
+  s_6132b5b7314636::t_42f0aae7d45459 51-52
+  s_6132b5b7314636::t_3790698e3c8343 50
+src/dash/server.ts
+  s_6132b5b7314636::t_42f0aae7d45459 97
+package.json
+  s_6132b5b7314636::t_42f0aae7d45459 3
+src/integrations/pi/sessions.ts
+  s_6132b5b7314636::t_42f0aae7d45459 1-284
+test/pi.test.ts
+  s_6132b5b7314636::t_42f0aae7d45459 1-124
+src/cli/program.ts
+  s_6132b5b7314636::t_42f0aae7d45459 509
+  s_6132b5b7314636::t_3790698e3c8343 385,389,413-417,427,559
+  s_6132b5b7314636::t_36b93bbbf8068c 545
+dash/src/lib/utils.ts
+  s_6132b5b7314636::t_42f0aae7d45459 38-39
+src/domain/types.ts
+  s_6132b5b7314636::t_3790698e3c8343 25
+  s_6132b5b7314636::t_42f0aae7d45459 98-99
+src/daemon/server.ts
+  s_6132b5b7314636::t_42f0aae7d45459 13,164-180
+  s_6132b5b7314636::t_118af9331d627d 181
+src/tracking/backfill.ts
+  s_6132b5b7314636::t_3790698e3c8343 14
+  s_6132b5b7314636::t_36b93bbbf8068c 34,84,329
+  s_6132b5b7314636::t_42f0aae7d45459 10,82,88-92,272-276,378,426
+  s_6132b5b7314636::t_ecc43ecd1e0d85 277-279
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "9907d9e5481f18c2ac14e5d753dadca4cd3a6d32",
+  "prompts": {},
+  "sessions": {
+    "s_6132b5b7314636": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f57ae-2b71-76b2-8fce-d9d8ccd6410d",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jan Burzinski <156842394+janburzinski@users.noreply.github.com>"
+    }
+  }
+}
